@@ -1,0 +1,245 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — StudentHelp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9afe85a4380767d3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5132',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D1F0DC',
+        'on-primary-container': '#002111',
+        'secondary': '#9B4500',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE5',
+        'on-secondary-container': '#532200',
+        'tertiary': '#551E22',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDAD9',
+        'on-tertiary-container': '#3A090F',
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1F0DC',
+        'on-success-container': '#002111',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#532200',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#F8FAF9',
+        'on-background': '#191C1C',
+        'surface': '#F8FAF9',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F3',
+        'surface-container': '#ECEEED',
+        'surface-container-high': '#E6E9E8',
+        'surface-container-highest': '#E1E3E2',
+        'on-surface': '#191C1C',
+        'surface-variant': '#DCE5DB',
+        'on-surface-variant': '#404942',
+        'outline': '#707971',
+        'outline-variant': '#C0C9C0',
+        'inverse-surface': '#2E3131',
+        'inverse-on-surface': '#EFF1F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="min-h-screen flex items-center justify-center p-6">
+    <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-8 shadow-sm flex flex-col gap-6">
+
+      <!-- Brand Header -->
+      <header class="flex flex-col items-center text-center gap-3">
+        <div class="w-12 h-12 rounded-md bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">school</span>
+        </div>
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">StudentHelp</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-1">
+            Campus Placement Management Portal
+          </p>
+        </div>
+      </header>
+
+      <!-- Role Selector (Routes by Role per PRD FR-AUTH-01) -->
+      <div class="flex flex-col gap-2">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Select workspace role</span>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="selectRole(&#39;student&#39;, this)" data-role="student" aria-pressed="true" class="role-btn px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">Student</button>
+          <button type="button" onclick="selectRole(&#39;officer&#39;, this)" data-role="officer" aria-pressed="false" class="role-btn px-3.5 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">Placement Officer</button>
+          <button type="button" onclick="selectRole(&#39;recruiter&#39;, this)" data-role="recruiter" aria-pressed="false" class="role-btn px-3.5 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">Recruiter</button>
+          <button type="button" onclick="selectRole(&#39;admin&#39;, this)" data-role="admin" aria-pressed="false" class="role-btn px-3.5 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">Administrator</button>
+        </div>
+      </div>
+
+      <!-- Sign In Form -->
+      <form onsubmit="handleLogin(event)" class="flex flex-col gap-4">
+        <div class="flex flex-col gap-1.5">
+          <label for="email" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Institutional Email</label>
+          <input id="email" type="email" value="ananya.nair@college.edu" required class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-primary">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <label for="password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</label>
+            <a href="#reset" onclick="showResetNotice(event)" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:underline">Reset password</a>
+          </div>
+          <div class="relative">
+            <input id="password" type="password" value="••••••••••••" required class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-3.5 py-2.5 pr-10 text-body-md text-on-surface focus:border-primary focus:ring-primary">
+            <button type="button" aria-label="Toggle password visibility" onclick="togglePassword()" class="absolute inset-y-0 right-3 flex items-center text-on-surface-variant hover:text-on-surface">
+              <span id="eye-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <p id="reset-msg" class="hidden text-body-sm text-primary bg-primary-container/40 rounded-md px-3 py-2">
+          Password reset instructions are sent to your institutional email.
+        </p>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-primary text-on-primary hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change mt-2">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In to Workspace</span>
+        </button>
+      </form>
+
+      <!-- Direct Quick Links -->
+      <footer class="pt-4 border-t border-outline-variant/50 flex flex-col gap-2 text-center">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          Direct portal links:
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="../student-dashboard/StudentDashboard.html" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:underline">Student</a>
+          <a href="../placement-dashboard/PlacementDashboard.html" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:underline">Officer</a>
+          <a href="../company-workspace/CompanyWorkspace.html" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:underline">Recruiter</a>
+          <a href="../user-administration/UserAdministration.html" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:underline">Admin</a>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <script>
+    var currentRole = 'student';
+    var roleEmails = {
+      student: 'ananya.nair@college.edu',
+      officer: 'r.mehta@placement.college.edu',
+      recruiter: 'talent@kinetixsystems.com',
+      admin: 'sysadmin@college.edu'
+    };
+    var roleRoutes = {
+      student: '../student-dashboard/StudentDashboard.html',
+      officer: '../placement-dashboard/PlacementDashboard.html',
+      recruiter: '../company-workspace/CompanyWorkspace.html',
+      admin: '../user-administration/UserAdministration.html'
+    };
+
+    function selectRole(role, btn) {
+      currentRole = role;
+      document.querySelectorAll('.role-btn').forEach(function (b) {
+        var active = b === btn;
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        b.className = active
+          ? 'role-btn px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change'
+          : 'role-btn px-3.5 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change';
+      });
+      document.getElementById('email').value = roleEmails[role];
+    }
+
+    function togglePassword() {
+      var input = document.getElementById('password');
+      var icon = document.getElementById('eye-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function showResetNotice(e) {
+      e.preventDefault();
+      document.getElementById('reset-msg').classList.remove('hidden');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      window.location.href = roleRoutes[currentRole] || '../student-dashboard/StudentDashboard.html';
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,91 @@
+<!-- <!DOCTYPE html>
+<html>
+    <head>
+        <title>Canvas Circle</title>
+    </head>
+    <body>
+        <h2>Canvas Circle and Line</h2>
+        <canvas id="myCanvas"
+                width="600"
+                height="350"
+                style="border:1px solid black";>
+    </canvas>
+    <script>
+        var canvas=document.getElementById("myCanvas");
+        var ctx=canvas.getContext("2d");
+
+        //circle
+        ctx.beginPath();
+        ctx.arc(150,130,70,0,2*Math.PI);
+        ctx.fillstyle="yellow";
+        ctx.fill();
+        ctx.strokeStyle="orange";
+        ctx.lineWidth=4;
+        ctx.stroke();
+
+//line
+        ctx.beginPath();
+        ctx.moveTo(300,100);
+        ctx.lineTo(500,200);
+        ctx.strokeStyle="red";
+        ctx.lineWidth=5;
+        ctx.stroke();
+        //circle
+        
+    </script>
+    </body>
+</html> -->
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Canvas House</title>
+    </head>
+    <body>
+        <h2>House using Canvas</h2>
+        <canvas id="houseCanvas"
+        width="600"
+        height="450"
+        style="border : 1px solid black;">
+    </canvas>
+    <script>
+        var canvas=document.getElementById("houseCanvas");
+        var ctx=canvas.getContext("2d");
+        ctx.fillStyle="lightblue";
+        ctx.fillRect(180,200,240,170);
+        ctx.strokeStyle="black";
+        ctx.lineWidth=4;
+        ctx.strokeRect(180,200,240,170);
+
+
+        ctx.beginPath();
+        ctx.moveTo(150,200);
+        ctx.lineTo(300,80);
+        ctx.lineTo(450,200);
+        ctx.closePath();
+        ctx.fillStyle="brown";
+        ctx.fill();
+        ctx.stroke();
+        
+        ctx.fillStyle="darkgreen";
+        ctx.fillRect(270,270,60,100);
+        ctx.strokeRect(270,270,60,100);
+        
+        ctx.fillStyle="white";
+        ctx.fillRect(205,235,50,50);
+        ctx.strokeRect(205,235,50,50);
+        
+        ctx.beginPath();
+        ctx.moveTo(230,235);
+        ctx.lineTo(230,285);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(205,260);
+        ctx.lineTo(255,260);
+        ctx.stroke();
+
+
+    </script>
+    </body>
+</html>

@@ -1,0 +1,74 @@
+<!-- implement responsive images videos text by using srcset,picture element and relative units such as %,em,rem,vh,and vw.
+create fluid layouts that adjsut dynamically based on screen size give short and simple program for the following  -->
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Responsive Design</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-size: 1rem;
+  font-family: Arial;
+}
+
+.container {
+  width: 90%;
+  margin: auto;
+  padding: 2vw;
+  background: lightblue;
+}
+
+h1 {
+  font-size: 5vw;
+}
+
+p {
+  font-size: 1.2em;
+}
+
+img, video {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .container {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Responsive Web Design</h1>
+
+<p>This webpage adjusts automatically
+to different screen sizes.</p>
+
+<picture>
+  <source media="(max-width: 600px)"
+  srcset="small.jpg">
+  <img src="large.jpg" alt="Responsive Image">
+</picture>
+
+<video controls>
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+</div>
+
+</body>
+</html>

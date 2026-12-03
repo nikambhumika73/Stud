@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placement Dashboard — StudentHelp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9afe85a4380767d3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5132',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D1F0DC',
+        'on-primary-container': '#002111',
+        'secondary': '#9B4500',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE5',
+        'on-secondary-container': '#532200',
+        'tertiary': '#551E22',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDAD9',
+        'on-tertiary-container': '#3A090F',
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1F0DC',
+        'on-success-container': '#002111',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#532200',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#F8FAF9',
+        'on-background': '#191C1C',
+        'surface': '#F8FAF9',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F3',
+        'surface-container': '#ECEEED',
+        'surface-container-high': '#E6E9E8',
+        'surface-container-highest': '#E1E3E2',
+        'on-surface': '#191C1C',
+        'surface-variant': '#DCE5DB',
+        'on-surface-variant': '#404942',
+        'outline': '#707971',
+        'outline-variant': '#C0C9C0',
+        'inverse-surface': '#2E3131',
+        'inverse-on-surface': '#EFF1F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant/60 justify-between p-5">
+      <div class="flex flex-col gap-8">
+        <div class="flex items-center gap-3 px-2">
+          <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          </div>
+          <div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-none">StudentHelp</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-1">Staff &amp; Recruiter</p>
+          </div>
+        </div>
+
+        <nav aria-label="Operations navigation" class="flex flex-col gap-1">
+          <a href="../placement-dashboard/PlacementDashboard.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Placement Overview</span>
+          </a>
+          <a href="../company-workspace/CompanyWorkspace.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apartment</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Company Workspace</span>
+          </a>
+          <a href="../job-editor/JobEditor.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_document</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Job Editor</span>
+          </a>
+          <a href="../applicant-management/ApplicantManagement.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Applicants</span>
+          </a>
+          <a href="../reports/Reports.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">summarize</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Reports</span>
+          </a>
+          <a href="../user-administration/UserAdministration.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">manage_accounts</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Users &amp; Roles</span>
+          </a>
+          <a href="../audit-log/AuditLog.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Audit Log</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-outline-variant/50 flex flex-col gap-3 px-2">
+        <a href="../login/Login.html" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hover:text-primary flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+          <span>Switch Role / Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 pt-6 sm:pt-8 pb-24 flex flex-col gap-8">
+      <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase tracking-wider mb-1">Placement Officer • 2026–27</p>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-display-lg-mobile lg:text-headline-lg text-on-surface">Placement Dashboard</h1>
+        </div>
+        <a href="../reports/Reports.html" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-primary text-on-primary hover:opacity-95 font-label text-label-lg shrink-0">Generate Report</a>
+      </header>
+
+      <!-- 4 Cycle KPIs (PRD FR-DASH-01/02) -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+        <article class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-5 shadow-sm">
+          <p class="font-label text-label-md text-on-surface-variant">Eligible Students</p>
+          <p class="font-title text-headline-md text-on-surface tabular-nums mt-1">642</p>
+          <p class="font-body text-body-sm text-on-surface-variant mt-2">Verified records</p>
+        </article>
+        <article class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-5 shadow-sm">
+          <p class="font-label text-label-md text-on-surface-variant">Approved Companies</p>
+          <p class="font-title text-headline-md text-on-surface tabular-nums mt-1">38</p>
+          <p class="font-body text-body-sm text-on-surface-variant mt-2">54 active jobs</p>
+        </article>
+        <article class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-5 shadow-sm">
+          <p class="font-label text-label-md text-on-surface-variant">Students Placed</p>
+          <p class="font-title text-headline-md text-primary tabular-nums mt-1">418 (65.1%)</p>
+          <p class="font-body text-body-sm text-on-surface-variant mt-2">Verified outcomes</p>
+        </article>
+        <article class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-5 shadow-sm">
+          <p class="font-label text-label-md text-on-surface-variant">Average Package</p>
+          <p class="font-mono text-headline-md text-on-surface tabular-nums mt-1">INR 10.4 LPA</p>
+          <p class="font-body text-body-sm text-on-surface-variant mt-2">Highest: INR 24.0 LPA</p>
+        </article>
+      </section>
+
+      <!-- Department Breakdown -->
+      <section class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 shadow-sm flex flex-col gap-4">
+        <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Department-Wise Placement Progress</h2>
+        <div class="flex flex-col gap-4">
+          <div>
+            <div class="flex justify-between font-label text-label-md mb-1.5">
+              <span>Computer Science (CSE)</span>
+              <span class="font-mono tabular-nums">182 / 220 (82.7%)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-surface-container-low overflow-hidden">
+              <div class="h-full bg-primary rounded-full w-4/5"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between font-label text-label-md mb-1.5">
+              <span>Information Science (ISE)</span>
+              <span class="font-mono tabular-nums">128 / 170 (75.3%)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-surface-container-low overflow-hidden">
+              <div class="h-full bg-primary rounded-full w-3/4"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between font-label text-label-md mb-1.5">
+              <span>Electronics (ECE)</span>
+              <span class="font-mono tabular-nums">108 / 180 (60.0%)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-surface-container-low overflow-hidden">
+              <div class="h-full bg-secondary rounded-full w-3/5"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,612 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — StudentHelp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9afe85a4380767d3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5132',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D1F0DC',
+        'on-primary-container': '#002111',
+        'secondary': '#9B4500',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE5',
+        'on-secondary-container': '#532200',
+        'tertiary': '#551E22',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDAD9',
+        'on-tertiary-container': '#3A090F',
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1F0DC',
+        'on-success-container': '#002111',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#532200',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+        'background': '#F8FAF9',
+        'on-background': '#191C1C',
+        'surface': '#F8FAF9',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F3',
+        'surface-container': '#ECEEED',
+        'surface-container-high': '#E6E9E8',
+        'surface-container-highest': '#E1E3E2',
+        'on-surface': '#191C1C',
+        'surface-variant': '#DCE5DB',
+        'on-surface-variant': '#404942',
+        'outline': '#707971',
+        'outline-variant': '#C0C9C0',
+        'inverse-surface': '#2E3131',
+        'inverse-on-surface': '#EFF1F0',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Persistent Desktop Sidebar / Mobile Drawer -->
+    <aside id="sidebar" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant/60 justify-between p-5">
+      <div class="flex flex-col gap-8">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-3 px-2">
+          <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          </div>
+          <div>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-none">StudentHelp</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-1">Cycle 2026–27</p>
+          </div>
+        </div>
+
+        <!-- Primary Navigation (PRD §13.1 Student Role) -->
+        <nav aria-label="Student portal navigation" class="flex flex-col gap-1">
+          <a href="../student-dashboard/StudentDashboard.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full bg-primary text-on-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="../student-profile/StudentProfile.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">My Profile</span>
+          </a>
+          <a href="../resume-manager/ResumeManager.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Resume</span>
+          </a>
+          <a href="../job-opportunities/JobOpportunities.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">work</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Job Opportunities</span>
+          </a>
+          <a href="../my-applications/MyApplications.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assignment_turned_in</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">My Applications</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Student Identity Block -->
+      <div class="pt-4 border-t border-outline-variant/50 flex flex-col gap-3 px-2">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">AN</span>
+          </div>
+          <div class="min-w-0">
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Ananya Nair</p>
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">1RV23CS042</p>
+          </div>
+        </div>
+        <a href="../login/Login.html" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hover:text-primary flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">logout</span>
+          <span>Switch Role / Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Mobile Top Bar -->
+      <header class="lg:hidden flex items-center justify-between px-4 py-3 bg-surface-container-lowest border-b border-outline-variant/60">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">StudentHelp</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" onclick="document.getElementById(&#39;mobile-nav&#39;).classList.toggle(&#39;hidden&#39;)" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Nav Drawer -->
+      <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden lg:hidden bg-surface-container-lowest border-b border-outline-variant/60 px-4 py-3 flex flex-col gap-1">
+        <a href="#dashboard" class="px-3 py-2 rounded-full bg-primary text-on-primary font-label text-label-md">Dashboard</a>
+        <a href="#profile" class="px-3 py-2 rounded-full text-on-surface-variant font-label text-label-md">My Profile</a>
+        <a href="#resume" class="px-3 py-2 rounded-full text-on-surface-variant font-label text-label-md">Resume</a>
+        <a href="#jobs" class="px-3 py-2 rounded-full text-on-surface-variant font-label text-label-md">Job Opportunities</a>
+        <a href="#applications" class="px-3 py-2 rounded-full text-on-surface-variant font-label text-label-md">My Applications</a>
+        <a href="#notifications" class="px-3 py-2 rounded-full text-on-surface-variant font-label text-label-md">Notifications (3)</a>
+        <a href="#announcements" class="px-3 py-2 rounded-full text-on-surface-variant font-label text-label-md">Announcements</a>
+      </nav>
+
+      <!-- Page Content -->
+      <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-8 pt-6 sm:pt-8 pb-24 flex flex-col gap-8">
+
+        <!-- Page Header -->
+        <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase tracking-wider mb-1">2026–27 Placement Cycle</p>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-display-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+              Placement Workspace
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-1 text-pretty">
+              Track your verified eligibility, discover active campus roles, and follow application stages.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" class="hidden lg:inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            </button>
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-primary text-on-primary hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Update Resume</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Top Readiness Bar (3-column stretch) -->
+        <section aria-label="Placement readiness summary" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-5 shadow-sm flex flex-col justify-between gap-3">
+            <header class="flex items-start justify-between gap-3">
+              <div>
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Academic Record</p>
+                <h2 data-design-text-token="headline-md" class="font-title text-headline-md text-on-surface tabular-nums mt-1">8.42 CGPA</h2>
+              </div>
+              <!-- COMPONENT: badge-success -->
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container shrink-0">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Verified</span>
+              </span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              B.Tech Computer Science • 0 active backlogs
+            </p>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-5 shadow-sm flex flex-col justify-between gap-3">
+            <header class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Active Resume</p>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate mt-1">Ananya_Nair_2026.pdf</h2>
+              </div>
+              <span class="material-symbols-outlined text-primary text-[22px] shrink-0" aria-hidden="true">task_alt</span>
+            </header>
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Updated 28 Nov 2026</span>
+              <a href="#resume" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline">Replace</a>
+            </div>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-5 shadow-sm flex flex-col justify-between gap-3">
+            <header class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Active Applications</p>
+                <h2 data-design-text-token="headline-md" class="font-title text-headline-md text-on-surface tabular-nums truncate mt-1">3 Submitted</h2>
+              </div>
+              <!-- COMPONENT: badge-warning -->
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container shrink-0">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">star</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">1 Shortlisted</span>
+              </span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Next round: Veridian Cloud on 7 Dec
+            </p>
+          </article>
+        </section>
+
+        <!-- Filterable Job Opportunities Section -->
+        <section aria-label="Job opportunities" class="flex flex-col gap-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                Job Opportunities
+              </h2>
+              <span id="job-count-pill" data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label text-label-md tabular-nums">
+                4 openings
+              </span>
+            </div>
+
+            <!-- Filter Chips -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <!-- COMPONENT: chip-filter-selected -->
+              <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-filter="all" aria-pressed="true" type="button" onclick="filterJobs(&#39;all&#39;, this)" class="filter-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary text-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">All Openings</span>
+              </button>
+
+              <!-- COMPONENT: chip-filter -->
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-filter="eligible" aria-pressed="false" type="button" onclick="filterJobs(&#39;eligible&#39;, this)" class="filter-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Eligible for Me</span>
+              </button>
+
+              <!-- COMPONENT: chip-filter -->
+              <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" data-filter="closing" aria-pressed="false" type="button" onclick="filterJobs(&#39;closing&#39;, this)" class="filter-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Closing Soon</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Job Cards Grid (2 columns on desktop) -->
+          <div id="jobs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+
+            <!-- Job 1: Eligible -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-eligibility="eligible" data-closing="false" class="job-card h-full bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 shadow-sm flex flex-col justify-between gap-5">
+              <div class="flex flex-col gap-4">
+                <header class="flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                      <span data-design-text-token="title-md" class="font-title text-title-md">KX</span>
+                    </div>
+                    <div class="min-w-0">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Software Engineer</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">Kinetix Systems • Bengaluru</p>
+                    </div>
+                  </div>
+                  <!-- COMPONENT: badge-success -->
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container shrink-0">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Eligible</span>
+                  </span>
+                </header>
+
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 bg-surface-container-low rounded-md px-4 py-3">
+                  <div>
+                    <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">Package</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">INR 12.5 LPA</span>
+                  </div>
+                  <div>
+                    <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">Criteria</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Min 7.5 CGPA • 0 Backlogs • CSE/ISE</span>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-between gap-3 pt-3 border-t border-outline-variant/40">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Closes 14 Dec 2026</span>
+                <div class="flex items-center gap-2">
+                  <!-- COMPONENT: button-primary -->
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="applyToJob(this, &#39;Software Engineer&#39;)" class="inline-flex items-center justify-center px-5 py-2 rounded-full bg-primary text-on-primary hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change shrink-0">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Apply to Role</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Job 2: Eligible & Closing Soon -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-eligibility="eligible" data-closing="true" class="job-card h-full bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 shadow-sm flex flex-col justify-between gap-5">
+              <div class="flex flex-col gap-4">
+                <header class="flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                      <span data-design-text-token="title-md" class="font-title text-title-md">FB</span>
+                    </div>
+                    <div class="min-w-0">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Data Analyst</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">FinBridge Analytics • Mumbai</p>
+                    </div>
+                  </div>
+                  <!-- COMPONENT: badge-warning -->
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container shrink-0">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Closing Soon</span>
+                  </span>
+                </header>
+
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 bg-surface-container-low rounded-md px-4 py-3">
+                  <div>
+                    <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">Package</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">INR 9.8 LPA</span>
+                  </div>
+                  <div>
+                    <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">Criteria</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Min 7.0 CGPA • 0 Backlogs • All Branches</span>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-between gap-3 pt-3 border-t border-outline-variant/40">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-secondary tabular-nums">Closes 06 Dec 2026</span>
+                <div class="flex items-center gap-2">
+                  <!-- COMPONENT: button-primary -->
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="applyToJob(this, &#39;Data Analyst&#39;)" class="inline-flex items-center justify-center px-5 py-2 rounded-full bg-primary text-on-primary hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change shrink-0">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Apply to Role</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Job 3: Ineligible (Unmet Branch Criterion) -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-eligibility="ineligible" data-closing="false" class="job-card h-full bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 shadow-sm flex flex-col justify-between gap-5">
+              <div class="flex flex-col gap-4">
+                <header class="flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-md bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+                      <span data-design-text-token="title-md" class="font-title text-title-md">VE</span>
+                    </div>
+                    <div class="min-w-0">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Embedded Engineer</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">VoltEdge Mobility • Pune</p>
+                    </div>
+                  </div>
+                  <!-- COMPONENT: badge-error -->
+                  <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container shrink-0">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">block</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Branch Unmet</span>
+                  </span>
+                </header>
+
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 bg-surface-container-low rounded-md px-4 py-3">
+                  <div>
+                    <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">Package</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">INR 11.0 LPA</span>
+                  </div>
+                  <div>
+                    <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">Criteria</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-error">Requires ECE or EEE branch</span>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-between gap-3 pt-3 border-t border-outline-variant/40">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Closes 18 Dec 2026</span>
+                <!-- COMPONENT: button-primary-disabled -->
+                <button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="inline-flex items-center justify-center px-5 py-2 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/60 cursor-not-allowed shrink-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Criteria Unmet</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Job 4: Already Applied -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-eligibility="eligible" data-closing="false" class="job-card h-full bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 shadow-sm flex flex-col justify-between gap-5">
+              <div class="flex flex-col gap-4">
+                <header class="flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                      <span data-design-text-token="title-md" class="font-title text-title-md">VC</span>
+                    </div>
+                    <div class="min-w-0">
+                      <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Cloud Analyst</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">Veridian Cloud • Hyderabad</p>
+                    </div>
+                  </div>
+                  <!-- COMPONENT: badge-success -->
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-success-container text-on-success-container shrink-0">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">task_alt</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Shortlisted</span>
+                  </span>
+                </header>
+
+                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 bg-surface-container-low rounded-md px-4 py-3">
+                  <div>
+                    <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">Package</span>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">INR 8.4 LPA</span>
+                  </div>
+                  <div>
+                    <span data-design-text-token="label-sm" class="block font-label text-label-sm text-on-surface-variant">Criteria</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Min 8.0 CGPA • 0 Backlogs • CSE</span>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="flex items-center justify-between gap-3 pt-3 border-t border-outline-variant/40">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Applied 28 Nov 2026</span>
+                <!-- COMPONENT: button-secondary -->
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-5 py-2 rounded-full bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change shrink-0">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">View Status</span>
+                </button>
+              </footer>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Application Status & Campus Announcements Strip -->
+        <section aria-label="Application status and announcements" class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+          <!-- Recent Application Updates (2 columns) -->
+          <div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-3">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface truncate">Recent Applications</h2>
+              <a href="#applications" data-design-text-token="label-md" class="font-label text-label-md text-primary hover:underline shrink-0">View all</a>
+            </div>
+            <div class="flex flex-col gap-3">
+              <!-- COMPONENT: card-interactive -->
+              <a href="#applications" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-low hover:bg-surface-container border border-outline-variant/40 rounded-md px-4 py-3 flex items-center justify-between gap-4 transition-colors duration-state-change ease-state-change">
+                <div class="min-w-0">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Cloud Analyst — Veridian Cloud</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">Technical interview scheduled for 7 Dec 2026, 10:00 AM</p>
+                </div>
+                <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">Shortlisted</span>
+              </a>
+
+              <!-- COMPONENT: card-interactive -->
+              <a href="#applications" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-low hover:bg-surface-container border border-outline-variant/40 rounded-md px-4 py-3 flex items-center justify-between gap-4 transition-colors duration-state-change ease-state-change">
+                <div class="min-w-0">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Backend Developer — Novatech Labs</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">Submitted 24 Nov 2026 • Under recruiter review</p>
+                </div>
+                <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm shrink-0">Applied</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Placement Office Announcement (1 column) -->
+          <div class="bg-surface-container-low border border-outline-variant/50 rounded-lg p-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center gap-2 text-secondary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">campaign</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Placement Office Notice</span>
+              </div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance mt-1">Kinetix Pre-Placement Talk</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Mandatory briefing for eligible CSE and ISE candidates on 5 Dec 2026 at 10:30 AM in Auditorium B.
+              </p>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Posted by Placement Cell • 2 Dec 2026</span>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Toast -->
+  <div id="apply-toast" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 bg-inverse-surface text-inverse-on-surface px-5 py-3 rounded-full shadow-lg flex items-center gap-2.5">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+    <span id="apply-toast-text" data-design-text-token="label-md" class="font-label text-label-md">Application submitted</span>
+  </div>
+
+  <script>
+    function filterJobs(mode, btn) {
+      var chips = document.querySelectorAll('.filter-chip');
+      chips.forEach(function (chip) {
+        var active = chip === btn;
+        chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (active) {
+          chip.className = 'filter-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-primary text-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+        } else {
+          chip.className = 'filter-chip inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+        }
+      });
+
+      var cards = document.querySelectorAll('.job-card');
+      var visibleCount = 0;
+      cards.forEach(function (card) {
+        var elig = card.getAttribute('data-eligibility');
+        var closing = card.getAttribute('data-closing');
+        var show = mode === 'all' || (mode === 'eligible' && elig === 'eligible') || (mode === 'closing' && closing === 'true');
+        card.classList.toggle('hidden', !show);
+        if (show) visibleCount++;
+      });
+
+      var pill = document.getElementById('job-count-pill');
+      if (pill) {
+        pill.textContent = visibleCount + (visibleCount === 1 ? ' opening' : ' openings');
+      }
+    }
+
+    function applyToJob(btn, roleTitle) {
+      btn.disabled = true;
+      btn.className = 'inline-flex items-center justify-center px-5 py-2 rounded-full bg-success-container text-on-success-container pointer-events-none shrink-0';
+      btn.innerHTML = '<span data-design-text-token="label-lg" class="font-label text-label-lg">Applied</span>';
+
+      var toast = document.getElementById('apply-toast');
+      var toastText = document.getElementById('apply-toast-text');
+      if (toast && toastText) {
+        toastText.textContent = 'Application submitted for ' + roleTitle;
+        toast.classList.remove('hidden');
+        setTimeout(function () {
+          toast.classList.add('hidden');
+        }, 3200);
+      }
+    }
+  </script>
+
+
+</body></html>

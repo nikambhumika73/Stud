@@ -1,0 +1,60 @@
+<html>
+    <head>
+        <title> Responsive FeedBack Form</title>
+        <meta name="viewport" content="width-device-width,initial=scale="1.0">
+        <style>
+            body{
+                font-family:Arial;
+                background: #eee;
+            }
+            .container{
+                max-width:600px;
+                margin:30px auto;
+                background:white;
+                padding:25px;
+                border-radius:10px;
+            }
+            input,select,button{
+                width:100%;
+                padding:12px;
+                margin:10px;
+                box-sizing:border-box;
+            }
+            button{
+                background:#007bff;
+                color:white;
+                border:none;
+                cursor:pointer;
+            }
+            @media(max-width:600px)
+            {
+                .container{
+                    margin:10px;
+                    padding:15px;
+
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h2>Student FeedBack </h2>
+            <form>
+                <label>Name:</label>
+                <input type="text" placeholder="Enter your name" pattern="[A-Za-z]{3,30}" title="Enter Only Albhabets" required>
+                <label>Email</label>
+                <input type="email" placeholder="Enter your email" required>
+                <label>Mobile Number</label>
+                <input type="tel" placeholder="Enter Mobile Number" pattern="[0-9]{10}" required>
+                <label>Ratings</label>
+                <select>
+                    <option>High</option>
+                    <option>Low</option>
+                    <option>Average</option>
+                </select>
+                <button type="submit">Submit</button>
+                
+            </form>
+        </div>
+    </body>
+</html>

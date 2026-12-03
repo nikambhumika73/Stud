@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Graphics</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #263b64;
+        }
+
+        .toolbar {
+            margin: 15px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            background: #4169e1;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2749a5;
+        }
+
+        svg {
+            width: 95%;
+            max-width: 800px;
+            height: 400px;
+            background: white;
+            border: 2px solid #4169e1;
+            border-radius: 10px;
+            touch-action: none;
+        }
+
+        .shape {
+            cursor: grab;
+        }
+
+        .shape:active {
+            cursor: grabbing;
+        }
+
+        .selected {
+            stroke: black;
+            stroke-width: 3;
+            stroke-dasharray: 5 4;
+        }
+
+        #message {
+            color: #263b64;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Interactive Graphics</h1>
+    <p>Select a shape, drag it, or use the transformation buttons.</p>
+
+    <div class="toolbar">
+        <button onclick="moveShape(-10, 0)">Translate Left</button>
+        <button onclick="moveShape(10, 0)">Translate Right</button>
+        <button onclick="moveShape(0, -10)">Translate Up</button>
+        <button onclick="moveShape(0, 10)">Translate Down</button>
+        <button onclick="scaleShape(1.2)">Scale +</button>
+        <button onclick="scaleShape(0.8)">Scale -</button>
+        <button onclick="resetShape()">Reset</button>
+    </div>
+
+    <svg id="canvas" viewBox="0 0 800 400">
+
+        <g class="shape" data-x="150" data-y="150" data-s="1">
+            <rect x="-50" y="-40" width="100" height="80"
+                  rx="8" fill="#ff7043"/>
+        </g>
+
+        <g class="shape" data-x="400" data-y="150" data-s="1">
+            <circle cx="0" cy="0" r="50" fill="#42a5f5"/>
+        </g>
+
+        <g class="shape" data-x="650" data-y="150" data-s="1">
+            <polygon points="0,-55 15,-18 55,-18 23,7
+                             35,45 0,22 -35,45 -23,7
+                             -55,-18 -15,-18"
+                     fill="#66bb6a"/>
+        </g>
+
+    </svg>
+
+    <p id="message">Click a shape to select it.</p>
+    <p>Features: Translation | Scaling | Drag and Drop</p>
+
+    <script>
+        const shapes = document.querySelectorAll(".shape");
+        const canvas = document.getElementById("canvas");
+        const message = document.getElementById("message");
+
+        let selected = null;
+        let dragging = false;
+        let startX = 0;
+        let startY = 0;
+        let originalX = 0;
+        let originalY = 0;
+
+        function updateShape(shape) {
+            const x = Number(shape.dataset.x);
+            const y = Number(shape.dataset.y);
+            const s = Number(shape.dataset.s);
+
+            shape.setAttribute(
+                "transform",
+                `translate(${x} ${y}) scale(${s})`
+            );
+        }
+
+        function selectShape(shape) {
+            shapes.forEach(item => item.classList.remove("selected"));
+            selected = shape;
+            selected.classList.add("selected");
+            message.textContent =
+                "Shape selected. Drag it or use the buttons.";
+        }
+
+        shapes.forEach(shape => {
+            updateShape(shape);
+
+            shape.addEventListener("pointerdown", event => {
+                selectShape(shape);
+                dragging = true;
+
+                const point = canvas.createSVGPoint();
+                point.x = event.clientX;
+                point.y = event.clientY;
+
+                const cursor = point.matrixTransform(
+                    canvas.getScreenCTM().inverse()
+                );
+
+                startX = cursor.x;
+                startY = cursor.y;
+                originalX = Number(shape.dataset.x);
+                originalY = Number(shape.dataset.y);
+
+                shape.setPointerCapture(event.pointerId);
+                event.preventDefault();
+            });
+
+            shape.addEventListener("pointermove", event => {
+                if (!dragging || selected !== shape) return;
+
+                const point = canvas.createSVGPoint();
+                point.x = event.clientX;
+                point.y = event.clientY;
+
+                const cursor = point.matrixTransform(
+                    canvas.getScreenCTM().inverse()
+                );
+
+                shape.dataset.x = originalX + cursor.x - startX;
+                shape.dataset.y = originalY + cursor.y - startY;
+
+                updateShape(shape);
+            });
+
+            shape.addEventListener("pointerup", () => {
+                dragging = false;
+            });
+
+            shape.addEventListener("pointercancel", () => {
+                dragging = false;
+            });
+        });
+
+        function moveShape(dx, dy) {
+            if (!selected) {
+                message.textContent = "Please select a shape first.";
+                return;
+            }
+
+            selected.dataset.x = Number(selected.dataset.x) + dx;
+            selected.dataset.y = Number(selected.dataset.y) + dy;
+            updateShape(selected);
+        }
+
+        function scaleShape(factor) {
+            if (!selected) {
+                message.textContent = "Please select a shape first.";
+                return;
+            }
+
+            let scale = Number(selected.dataset.s) * factor;
+            scale = Math.max(0.3, Math.min(scale, 3));
+
+            selected.dataset.s = scale;
+            updateShape(selected);
+        }
+
+        function resetShape() {
+            if (!selected) {
+                message.textContent = "Please select a shape first.";
+                return;
+            }
+
+            selected.dataset.x =
+                selected.dataset.x;
+            selected.dataset.y = selected.dataset.y;
+            selected.dataset.s = 1;
+
+            if (selected === shapes[0]) {
+                selected.dataset.x = 150;
+                selected.dataset.y = 150;
+            } else if (selected === shapes[1]) {
+                selected.dataset.x = 400;
+                selected.dataset.y = 150;
+            } else {
+                selected.dataset.x = 650;
+                selected.dataset.y = 150;
+            }
+
+            updateShape(selected);
+            message.textContent = "Selected shape reset successfully.";
+        }
+    </script>
+
+</body>
+</html>

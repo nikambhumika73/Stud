@@ -1,0 +1,30 @@
+/* External CSS */
+
+body {
+    background-image: url("background.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.highlight {
+    color: #c98ae6;
+    font-weight: bold;
+    font-style: italic;
+    text-decoration: underline;
+}
+
+button {
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #219150;
+    transform: scale(1.1);
+}
