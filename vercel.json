@@ -1,0 +1,53 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": {
+      "root": ".",
+      "framework": "vite"
+    },
+    "backend": {
+      "root": "backend",
+      "runtime": "container",
+      "entrypoint": "Dockerfile.vercel"
+    },
+    "workshop-api": {
+      "root": "workshop-api",
+      "runtime": "container",
+      "entrypoint": "Dockerfile.vercel"
+    },
+    "workshop-ui": {
+      "root": "workshop-ui",
+      "framework": "vite"
+    },
+    "workshop-ui-2": {
+      "root": "workshop-api/workshop-ui",
+      "framework": "vite"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/v1/(.*)",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/api/events",
+      "destination": {
+        "service": "workshop-api"
+      }
+    },
+    {
+      "source": "/api/events/(.*)",
+      "destination": {
+        "service": "workshop-api"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "app"
+      }
+    }
+  ]
+}

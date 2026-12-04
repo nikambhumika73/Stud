@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 const CATEGORIES = ['Tech', 'Cultural', 'Sports', 'Career', 'Club']
 
-function EventForm({ onEventCreated, apiUrl = 'http://localhost:8081/api/events' }) {
+function EventForm({ onEventCreated, apiUrl = '/api/events' }) {
   const [title, setTitle] = useState('')
   const [venue, setVenue] = useState('')
   const [category, setCategory] = useState('')
