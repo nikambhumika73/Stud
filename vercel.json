@@ -19,7 +19,7 @@
       "root": "workshop-ui",
       "framework": "vite"
     },
-    "workshop-ui-2": {
+    "workshop-events-ui": {
       "root": "workshop-api/workshop-ui",
       "framework": "vite"
     }
