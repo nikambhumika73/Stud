@@ -1,0 +1,19 @@
+package com.studenthelp.backend.audit;
+
+public enum AuditAction {
+    UPDATE_STATUS,
+    APPROVE_COMPANY,
+    REJECT_COMPANY,
+    EXPORT_REPORT,
+    PUBLISH_JOB,
+    CLOSE_JOB,
+    VERIFY_STUDENT,
+    USER_ADMIN,
+    UPLOAD_RESUME,
+    SUBMIT_APPLICATION,
+    WITHDRAW_APPLICATION,
+    POLICY_UPDATE,
+    LOGIN_SUCCEEDED,
+    LOGIN_FAILED,
+    PASSWORD_RESET
+}
